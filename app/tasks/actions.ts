@@ -1,5 +1,6 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
 import { taskSchema } from '@/lib/schemas';
 import { store } from '@/lib/store';
 
@@ -13,5 +14,6 @@ export async function createTask(_prev: FormState, formData: FormData): Promise<
   });
   if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
   await store.add(parsed.data);
+  revalidatePath('/tasks');
   return { ok: true, errors: {} };
 }
