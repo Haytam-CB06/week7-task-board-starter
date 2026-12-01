@@ -4,6 +4,11 @@ SFWE475 Advanced Web Programming. Chapter 7: Integration and Feature Polish.
 
 This Task Board is nearly working, but it has bugs. Your job in the lab is to find each one with the method from the lecture, not by guessing.
 
+**contributors** :
+
+student 1: Haytam CHARAFI || student number: 2303060049
+student 2: Emin Khanlarov || student number: 2203060208
+
 ## Run it
 
 You need Node.js 20 or newer.
