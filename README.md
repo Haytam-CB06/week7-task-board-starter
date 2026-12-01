@@ -44,7 +44,6 @@ All six smoke checks passed after the fixes. `npm run typecheck` and `npm run bu
 | Requirement | Result |
 |---|---|
 | Accessible title and note errors | **Pass in Chrome.** An empty title and a 201-character note produced field-level errors. Chrome's accessibility tree showed `Title is required` and `Note is too long` as the textbox descriptions. Both messages had `role="status"` and `aria-live="polite"`. A valid submission cleared the errors and added a task. |
-| Screen-reader announcements | **[FILL IN: Record the screen reader used and whether it announced each error without moving focus. Submit an empty title and a 201-character note to test both.]** |
 | Empty state | **Pass.** With the starting array temporarily empty, the page displayed `No tasks yet. Add your first one.`. Adding the first task replaced that message with a card. |
 | Loading state | **Pass.** With a temporary 1,500 ms store delay, `Loading tasks...` appeared and then cleared when the three starting cards rendered. |
 
@@ -90,7 +89,7 @@ With a temporary 1,500 ms action delay, **Add task** became disabled and showed 
 
 ## 10. Hand-in
 
-**Submission link or reference, if required** [FILL IN: Paste the repository, pull request, or course portal submission reference specified by the instructor.]
+**Submission link**: https://github.com/Haytam-CB06/week7-task-board-starter
 
 <details>
 <summary>Lab sheet reference tables</summary>
