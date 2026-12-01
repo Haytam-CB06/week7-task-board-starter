@@ -9,7 +9,11 @@ export default async function TasksPage() {
   return (
     <>
       <NewTaskForm />
-      <ul>{tasks.map((t) => <TaskCard key={t.id} task={t} />)}</ul>
+      {tasks.length === 0 ? (
+        <p>No tasks yet. Add your first one.</p>
+      ) : (
+        <ul>{tasks.map((t) => <TaskCard key={t.id} task={t} />)}</ul>
+      )}
     </>
   );
 }
