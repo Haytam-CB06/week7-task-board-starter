@@ -1,0 +1,16 @@
+'use server';
+
+import { taskSchema } from '@/lib/schemas';
+import { store } from '@/lib/store';
+
+export type FormState = { ok: boolean; errors: { title?: string[]; note?: string[] } };
+
+export async function createTask(_prev: FormState, formData: FormData): Promise<FormState> {
+  const parsed = taskSchema.safeParse({
+    title: formData.get('title'),
+    note: formData.get('note'),
+  });
+  if (!parsed.success) return { ok: false, errors: parsed.error.flatten().fieldErrors };
+  await store.add(parsed.data);
+  return { ok: true, errors: {} };
+}
