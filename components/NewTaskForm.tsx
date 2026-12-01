@@ -1,26 +1,22 @@
 'use client';
 
-import { useState } from 'react';
+import { useFormState } from 'react-dom';
+import { createTask, type FormState } from '@/app/tasks/actions';
+
+const initialState: FormState = { ok: false, errors: {} };
 
 export function NewTaskForm() {
-  const [title, setTitle] = useState('');
-  const [added, setAdded] = useState<string[]>([]);
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!title) return;
-    setAdded([...added, title]);
-    setTitle('');
-  }
+  const [state, formAction] = useFormState(createTask, initialState);
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form action={formAction}>
       <label htmlFor="title">Task title</label>
-      <input id="title" value={title} onChange={(e) => setTitle(e.target.value)} />
+      <input id="title" name="title" />
+      <p className="error">{state.errors.title?.[0]}</p>
       <label htmlFor="note">Note (optional)</label>
       <input id="note" name="note" />
+      <p className="error">{state.errors.note?.[0]}</p>
       <button>Add task</button>
-      <ul>{added.map((t, i) => <li key={i}>{t}</li>)}</ul>
     </form>
   );
 }
